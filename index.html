@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agent Pipeline Workflow Render</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@xyflow/react/dist/style.css" />
+    <style>
+      :root {
+        --font-mono: 'Fira Code', monospace;
+        --font-sans: 'Inter', sans-serif;
+        
+        /* DEFAULT DARK THEME (Terminal) */
+        --bg-canvas: #050505;
+        --bg-card: #0A0A0A;
+        --bg-hover: #111111;
+        --text-primary: #E5E5E5;
+        --text-secondary: #888888;
+        --border-color: #333333;
+        
+        /* ANSI Colors - Neon for Dark */
+        --ansi-black: #000000;
+        --ansi-red: #FF5555;
+        --ansi-green: #50FA7B;
+        --ansi-yellow: #F1FA8C;
+        --ansi-blue: #BD93F9;
+        --ansi-magenta: #FF79C6;
+        --ansi-cyan: #8BE9FD;
+        --ansi-white: #F8F8F2;
+      }
+
+      /* LIGHT THEME (Paper/Technical Manual) */
+      .light-theme {
+        --bg-canvas: #F0F0F0;
+        --bg-card: #FFFFFF;
+        --bg-hover: #E5E5E5;
+        --text-primary: #111111;
+        --text-secondary: #666666;
+        --border-color: #CCCCCC;
+        
+        /* ANSI Colors - Darker for Light Backgrounds */
+        --ansi-black: #FFFFFF;
+        --ansi-red: #D32F2F;
+        --ansi-green: #2E7D32;
+        --ansi-yellow: #F57F17; /* Orange-ish for visibility */
+        --ansi-blue: #1976D2;
+        --ansi-magenta: #7B1FA2;
+        --ansi-cyan: #0097A7;
+        --ansi-white: #333333;
+      }
+
+      body {
+        background-color: var(--bg-canvas);
+        color: var(--text-primary);
+        overflow: hidden;
+        -webkit-font-smoothing: antialiased;
+        transition: background-color 0.3s, color 0.3s;
+      }
+      
+      /* Dynamic Font Application via Classes */
+      .font-mode-mono { font-family: var(--font-mono); }
+      .font-mode-sans { font-family: var(--font-sans); }
+
+      /* React Flow Styling Override */
+      .react-flow__node {
+        border-radius: 0px;
+        /* Font inherits from body/parent */
+      }
+      
+      .react-flow__handle {
+        width: 8px;
+        height: 8px;
+        background: var(--text-primary);
+        border: 1px solid var(--text-secondary);
+        border-radius: 0%; /* Square handles */
+        transition: all 0.1s;
+      }
+      .react-flow__handle:hover {
+        background: var(--ansi-cyan);
+        border-color: var(--ansi-cyan);
+      }
+      
+      .react-flow__edge-path {
+        stroke: var(--text-secondary);
+        stroke-width: 1;
+      }
+      .react-flow__edge.selected .react-flow__edge-path {
+        stroke: var(--ansi-green);
+        stroke-width: 2;
+      }
+
+      .react-flow__controls {
+        box-shadow: none;
+        border: 1px solid var(--border-color);
+        background: var(--bg-canvas);
+        border-radius: 0px;
+        margin: 20px;
+      }
+      
+      .react-flow__controls-button {
+        background: var(--bg-canvas);
+        border-bottom: 1px solid var(--border-color);
+        border-radius: 0px;
+        fill: var(--text-secondary);
+      }
+      
+      .react-flow__controls-button:last-child {
+        border-bottom: none;
+      }
+      
+      .react-flow__controls-button:hover {
+        background: var(--bg-hover);
+        fill: var(--ansi-green);
+      }
+
+      .react-flow__attribution {
+        display: none;
+      }
+
+      /* Custom Scrollbar */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: var(--bg-canvas); 
+      }
+      ::-webkit-scrollbar-thumb {
+        background: var(--border-color); 
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: var(--text-secondary); 
+      }
+
+      /* Selection */
+      ::selection {
+        background: var(--ansi-green);
+        color: var(--bg-canvas);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.0/",
+    "react": "https://aistudiocdn.com/react@^19.2.0",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.0/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.30.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.554.0",
+    "@xyflow/react": "https://aistudiocdn.com/@xyflow/react@^12.9.3",
+    "dagre": "https://aistudiocdn.com/dagre@^0.8.5"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root" class="w-full h-full"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

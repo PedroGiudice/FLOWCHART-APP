@@ -1,0 +1,5 @@
+{
+  "name": "Copy of Agent Pipeline Workflow Render",
+  "description": "A drag-and-drop flowchart builder designed for organizing AI agent pipelines. Features generative AI input to automatically construct workflows from text descriptions.",
+  "requestFramePermissions": []
+}
